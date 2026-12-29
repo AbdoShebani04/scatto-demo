@@ -1,0 +1,11 @@
+import {createRequire} from 'module';const require=createRequire(import.meta.url);import fs from 'fs';import path from 'path';
+const es=require('esbuild');const R=path.resolve('..');
+const ph=R+'/node_modules/@phosphor-icons/core/assets/';const names=new Set(fs.readdirSync(ph+'bold').map(f=>f.replace('-bold.svg','')));
+const src=[];const walk=d=>fs.readdirSync(d,{withFileTypes:true}).forEach(e=>e.isDirectory()?walk(d+'/'+e.name):/\.(jsx|js|mjs)$/.test(e.name)&&e.name!='build.mjs'&&src.push(fs.readFileSync(d+'/'+e.name,'utf8')));walk('.');
+const used=new Set();for(const t of src)for(const m of t.matchAll(/["'`]([a-z][a-z0-9-]*)["'`]/g))if(names.has(m[1]))used.add(m[1]);
+const get=(n,w)=>fs.readFileSync(`${ph}${w}/${n}-${w}.svg`,'utf8').replace(/^.*?<svg[^>]*>/s,'').replace('</svg>','').trim();
+const icons=JSON.stringify(Object.fromEntries([...used].map(n=>[n,[get(n,'bold'),get(n,'fill')]])));
+const plug={name:'v',setup(b){b.onResolve({filter:/^virtual:icons$/},a=>({path:'icons',namespace:'v'}));b.onLoad({filter:/.*/,namespace:'v'},()=>({contents:icons,loader:'json'}))}};
+export const build=(entry,out,o={})=>es.build({entryPoints:[entry],outfile:out,bundle:true,jsx:'automatic',jsxImportSource:'preact',plugins:[plug],minify:o.min!==false,format:o.format||'iife',platform:o.platform||'browser',target:['es2020','safari15'],charset:'utf8',nodePaths:[R+'/node_modules'],logLevel:'error',legalComments:'none',loader:{'.json':'json'},...o.x});
+console.error('icons',used.size,(icons.length/1024|0)+'k');
+if(process.argv[1].endsWith('build.mjs')&&process.argv[2])await build(process.argv[2],process.argv[3],{min:process.argv[4]!='dev',format:process.argv[5]});

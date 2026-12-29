@@ -1,0 +1,2 @@
+import {render} from 'preact';import {createPhone,Phone,defs,base} from './app/app.jsx';import {P,stateOf} from './presets.js';
+defs();window.IDS=P.map(p=>p[0]);const id=new URLSearchParams(location.search).get('id')||'h1';const d=document.getElementById('r');d.style.cssText='width:390px;height:844px;overflow:hidden;position:relative';render(<Phone A={createPhone(stateOf(id,base),{still:1})} base="../../docs/assets/" framed still/>,d);

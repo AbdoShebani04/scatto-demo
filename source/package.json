@@ -1,0 +1,20 @@
+{
+  "name": "scatto-driver-design",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "cd src && node make.mjs app,design,promo",
+    "pictures": "cd src && node print.mjs shots && node print.mjs share",
+    "pdf": "cd src && node print.mjs pdf"
+  },
+  "dependencies": {
+    "@fontsource/rubik": "6.0.0",
+    "@phosphor-icons/core": "2.1.1",
+    "esbuild": "0.28.2",
+    "preact": "11.3.0",
+    "preact-render-to-string": "6.8.4"
+  },
+  "devDependencies": {
+    "playwright": "*"
+  }
+}

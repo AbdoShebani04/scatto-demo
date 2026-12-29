@@ -1,0 +1,1 @@
+import {renderToString} from 'preact-render-to-string';import {App} from './page_promo.jsx';import {defsSvg} from './brand.js';export const html=()=>defsSvg+`<div id="app">${renderToString(<App/>)}</div>`;

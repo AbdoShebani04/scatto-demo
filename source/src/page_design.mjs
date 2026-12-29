@@ -1,0 +1,2 @@
+import fs from 'fs';
+export default async({OUT,page,css,build})=>{await build('page_design.jsx',OUT+'design/design.js');await css(['fonts.css','app/app.css','page_design.css'],OUT+'design/design.css');fs.writeFileSync(OUT+'design/index.html',page({t:'سكاتّو: دليل تصميم تطبيق السائق',d:'كل شاشات تطبيق السائق وهويته وحركته وحقوله.',tc:'#0C78BE',b:'../',dir:OUT+'design/',css:'design.css',js:'design.js',body:'<div id="app"></div><noscript>تحتاج هذه الصفحة إلى تفعيل JavaScript.</noscript>'}))};
