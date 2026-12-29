@@ -12,9 +12,10 @@ export const mark=(h,c='g',cls='')=>`<svg class="mk ${cls}" viewBox="35 184 772 
 /** the mark placed inside another drawing: left top corner and height */
 export const markAt=(x,y,h,c='g',o=1)=>`<g transform="translate(${x} ${y}) scale(${h/474}) translate(-35 -184)" opacity="${o}">${markG(c)}</g>`;
 export const word=(h,c='g',c2=c,cls='')=>`<svg class="wd ${cls}" viewBox="0 0 762.22 433.84" width="${r(h*762.22/433.84)}" height="${r(h)}" role="img" aria-label="سكاتّو"><path class="w0" d="${L.word[0]}" fill="${c=='g'?'url(#sw0)':c}"/><path class="w1" d="${L.word[1]}" fill="${c2=='g'?'url(#sw1)':c2}"/></svg>`;
-// the line that runs through the middle of the shadda: a pen that uncovers the official shape
-const PEN='M62 150C78 262 120 354 176 354C250 354 250 184 302 184C356 184 326 352 442 352C560 352 664 150 712 -30';
-export const shadda=(h,c='g',cls='')=>{const id='sp'+Math.round(h);return `<svg class="sh ${cls}" viewBox="0 0 746.32 417.9" width="${r(h*746.32/417.9)}" height="${r(h)}" aria-hidden="true"><mask id="${id}" maskUnits="userSpaceOnUse" x="-40" y="-60" width="830" height="530"><path class="pen" d="${PEN}" fill="none" stroke="#fff" stroke-width="210" pathLength="100"/></mask><path d="${L.sh}" fill="${c=='g'?'url(#ss0)':c}" mask="url(#${id})"/></svg>`};
+const shP=(c,m='')=>`<path d="${L.sh}" fill="${c=='g'?'url(#ss0)':c}"${m}/>`;
+const shS=(h,cls,b)=>`<svg class="sh ${cls}" viewBox="0 0 746.32 417.9" width="${r(h*746.32/417.9)}" height="${r(h)}" aria-hidden="true">${b}</svg>`;
+/** the shadda, always whole; the class 'draw' uncovers it from the start of the stroke to its raised end */
+export const shadda=(h,c='g',cls='')=>shS(h,cls,shP(c));
 export const shAt=(x,y,h,c='g',o=1,rot=0)=>`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${h/417.9})" opacity="${o}"><path d="${L.sh}" fill="${c=='g'?'url(#ss0)':c}"/></g>`;
 /** app icon: white mark on the gradient */
 export const icon=(s,k=0)=>`<svg viewBox="0 0 120 120" width="${s}" height="${s}" style="display:block"><rect width="120" height="120" rx="${k?0:27}" fill="${k==2?'#fff':'url(#sgd)'}"/>${markAt(k==2?17:19,k==2?33.6:34.6,k==2?52.8:50.8,k==2?'g':'#fff')}</svg>`;

@@ -17,19 +17,19 @@ export const buzz=(p=8)=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}
 export const mmss=n=>`${Math.floor(n/60)}:${String(n%60).padStart(2,'0')}`;
 export const lyd=n=>Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 // ── buttons ──
-export const Btn=({t,on,k='',i='arrow-left',dis})=>{const[run,set]=useState(0);const A=useA();return <button class={`bt ${k} ${run?'run':''}`} onClick={()=>{if(run)return;buzz();if(A.still){on&&on();return}set(1);setTimeout(()=>{on&&on()},150);setTimeout(()=>set(0),520)}} aria-disabled={dis}><span>{t}</span><div class="go"><Ic n={i}/></div></button>};
+export const Btn=({t,on,k='',i='arrow-left',dis})=>{const[run,set]=useState(0);const A=useA();return <button class={`bt ${k} ${run?'run':''}`} onClick={()=>{if(run)return;buzz();if(A.still){on&&on();return}set(1);setTimeout(()=>{on&&on()},250);setTimeout(()=>set(0),520)}} aria-disabled={dis}><span>{t}</span><div class="go"><Ic n={i}/></div></button>};
 export const Plain=({t,on,k='ln',i,sm,style})=><button class={`bt pl ${k} ${sm?'sm':''}`} style={style} onClick={()=>{buzz();on&&on()}}>{i&&<Ic n={i} s={21}/>}<span>{t}</span></button>;
 export const Cb=({i,on,k='',s=21,f,l,style,children})=><button class={`cb ${k}`} onClick={()=>{buzz();on&&on()}} aria-label={l} style={style}><Ic n={i} s={s} f={f}/>{children}</button>;
 export const Hd=({t,back,r,k='',fl,cls=''})=>{const A=useA();return <div class={`hd ${fl?'fl0':''} ${cls}`}><Cb i="arrow-right" l="رجوع" k={k} on={back||A.back}/><div class="m">{t}</div>{r===undefined?<div style="width:46px"/>:r}</div>};
 /** slide from right to left to confirm; Enter does the same */
 export const Slide=({t,on})=>{const A=useA();const el=useRef(),d=useRef(null);const[x,setX]=useState(0);const[done,setDone]=useState(0);const[mv,setMv]=useState(0);
 const max=()=>el.current.clientWidth-94;
-const fin=()=>{setDone(1);setMv(0);setX(max());buzz([10,40,18]);setTimeout(()=>on&&on(),A.still?0:430)};
+const fin=()=>{setDone(1);setMv(0);setX(max());buzz([10,40,18]);setTimeout(()=>on&&on(),A.still?0:880)};
 const dn=e=>{if(done)return;d.current={x:e.clientX,k:el.current.getBoundingClientRect().width/el.current.offsetWidth};e.currentTarget.setPointerCapture(e.pointerId);setMv(1)};
 const mo=e=>{if(!d.current||done)return;setX(Math.max(0,Math.min(max(),(d.current.x-e.clientX)/d.current.k)))};
 const up=()=>{if(!d.current||done)return;d.current=null;setMv(0);if(x>max()*.72)fin();else{if(x<4){setX(26);setTimeout(()=>setX(0),190)}else setX(0)}};
 const tr=mv?'none':'.26s cubic-bezier(.3,1.2,.5,1)';
-return <div class={`sl ${done?'done':''}`} ref={el} role="button" tabIndex="0" aria-label={t} onKeyDown={e=>{if((e.key=='Enter'||e.key==' ')&&!done){e.preventDefault();fin()}}}><div class="fill" style={{width:(x?x+94:0)+'px',transition:mv?'none':`width ${tr}`}}/><div class="kn" style={{right:7+x+'px',transition:mv?'none':`right ${tr}`}} onPointerDown={dn} onPointerMove={mo} onPointerUp={up} onPointerCancel={up}>{done?<H h={shadda(24,'g','draw')}/>:<H h={mark(26)}/>}</div><span class="tx" style={{opacity:done?0:1-Math.min(1,x/170)}}>{t}</span><div class="ar"><Ic n="caret-left"/><Ic n="caret-left"/></div></div>};
+return <div class={`sl ${done?'done':''}`} ref={el} role="button" tabIndex="0" aria-label={t} onKeyDown={e=>{if((e.key=='Enter'||e.key==' ')&&!done){e.preventDefault();fin()}}}><div class="fill" style={{width:(x?x+94:0)+'px',transition:mv?'none':`width ${tr}`}}/><div class="kn" style={{right:7+x+'px',transition:mv?'none':`right ${tr}`}} onPointerDown={dn} onPointerMove={mo} onPointerUp={up} onPointerCancel={up}>{done?<H cls="kd" h={shadda(24,'g','draw')}/>:<H h={mark(26)}/>}</div><span class="tx" style={{opacity:done?0:1-Math.min(1,x/170)}}>{t}</span><div class="ar"><Ic n="caret-left"/><Ic n="caret-left"/></div></div>};
 // ── fields ──
 const Hint=({t,k='',i='info'})=><div class={`hint ${k}`}><Ic n={i} s={15}/><span>{t}</span></div>;
 export {Hint};
