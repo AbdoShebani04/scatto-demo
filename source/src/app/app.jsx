@@ -5,7 +5,7 @@ import {S,Cam} from './reg.jsx';
 import './work.jsx';
 import './acct.jsx';
 import {ORD} from './work.jsx';
-import {RULES,SAMPLE,START,REG} from './data.js';
+import {RULES,SAMPLE,START,REG,FULL,DONE} from './data.js';
 import {defsSvg} from '../brand.js';
 export {S,ORD,SAMPLE,START,REG};
 // ── the state of a phone ──
@@ -14,6 +14,8 @@ export const base=()=>({r:'sp',p:{},st:[],d:'z',m:null,ts:null,f:{...START},tch:
 mov:[['arrow-down-left','k','جولة من 3 ظروف','اليوم 8:40','+28.00'],['arrow-down-left','k','جولة من 10 ظروف','أمس 1:40','+108.50'],['gift','o','مكافأة 25 رحلة','أمس 1:40','+20.00'],['arrow-up-right','','سحب إلى مصرف الجمهورية','24/12/2026','−150.00']],
 nt:[{d:'اليوم',i:'clock',k:'w',t:'الفحص الفني ينتهي بعد 20 يومًا',s:'جدّده من «مستنداتي».',h:'9:00',n:1,to:['dc']},{d:'اليوم',i:'path',k:'o',t:'جولة جديدة لك الساعة 10:30',s:'4 ظروف من بلدية حي الأندلس.',h:'8:40',n:1,to:['bt']},{d:'أمس',i:'gift',k:'k',t:'حصلت على 20 د.ل',s:'أكملت 25 مستندًا دون شكوى.',h:'1:42',n:0,to:['e5']},{d:'أمس',i:'bank',k:'o',t:'وصل السحب إلى حسابك',s:'150.00 د.ل، مصرف الجمهورية.',h:'11:20',n:0,to:['e3']},{d:'أمس',i:'star',k:'o',t:'تقييم جديد: 5 من 5',s:'«وصل في الموعد وكان متعاونًا».',h:'10:05',n:0,to:['pf']}],
 chat:{c:[{a:1,t:'السلام عليكم، أنا سالم من سكاتّو. مستندك معي وأصل خلال 5 دقائق.',h:'10:09'},{t:'وعليكم السلام. المدخل من الشارع الخلفي بجانب الصيدلية.'}],sup:[{t:'أهلًا بك. كيف نساعدك؟'}]},set0:{a:true,b:true,c:true,d:false,fp:true,nav:'داخل سكاتّو'}});
+/** the trial app from its first screen, with all answers in place */
+export const fresh=()=>({...base(),f:{...FULL}});
 /** one phone: its state and everything a button can do */
 export const createPhone=(init={},opt={})=>{let s={...base(),...init};const subs=new Set();let tm;const lvl=()=>s.st.length;
 const set=p=>{const n=typeof p=='function'?p(s):p;s={...s,...n};subs.forEach(f=>f(s))};
@@ -32,8 +34,8 @@ setF:(k,v)=>set(x=>({f:{...x.f,[k]:v}})),touch:k=>set(x=>({tch:{...x.tch,[k]:1}}
 err:k=>s.tch[k]&&RULES[k]?RULES[k](s.f[k],s.f):s.f[k]=='bad'?'أعد التصوير':'',
 fill:l=>set(x=>({f:{...x.f,...Object.fromEntries(l.filter(k=>k in SAMPLE&&(k!='own'||!x.f.own)).map(k=>[k,SAMPLE[k]]))}})),
 stage:n=>set(x=>({ord:x.ord?{...x.ord,st:n}:{i:x.oi||0,st:n}})),
-active:()=>set(x=>({reg:1,les:4,f:{...SAMPLE,...Object.fromEntries(Object.entries(x.f).filter(([k,v])=>v&&!Array.isArray(v)&&v!='bad'))}})),
-finish:(k='k')=>set(x=>{const i=(x.ord?x.ord.i:x.oi||0)%ORD.length,o=ORD[i],p=k=='w'?10:o.p;const wk=[...x.wk];wk[6]+=p;const other=x.f.who=='other';const f={...x.f,who:'owner',rN:'',rR:'',rT:'',r4:'',rS:'',chk:[]};return{f,ord:null,oi:i+1,last:o.id,bal:+(x.bal+p).toFixed(2),wk,trn:x.trn+(k=='w'?0:1),today:x.today+1,dc:'',chat:{...x.chat,c:base().chat.c},trips:[{id:o.id,to:o.b,t:o.at,s:k=='w'?'أعيد إلى البلدية':other?x.f.rN:'صاحب المستند',p,k,d:'اليوم'},...x.trips.filter(t=>t.id!=o.id)],mov:[['arrow-down-left','k',`رحلة ${o.id}`,`اليوم ${o.at}`,`+${p.toFixed(2)}`],...x.mov].slice(0,8)}}),
+active:()=>set(x=>({reg:1,les:4,f:{...(opt.ready?FULL:SAMPLE),...Object.fromEntries(Object.entries(x.f).filter(([k,v])=>v&&!Array.isArray(v)&&v!='bad'))}})),
+finish:(k='k')=>set(x=>{const i=(x.ord?x.ord.i:x.oi||0)%ORD.length,o=ORD[i],p=k=='w'?10:o.p;const wk=[...x.wk];wk[6]+=p;const other=x.f.who=='other';const f={...x.f,who:'owner',...(opt.ready?DONE:{rN:'',rR:'',rT:'',r4:'',rS:'',chk:[]})};return{f,ord:null,oi:i+1,last:o.id,bal:+(x.bal+p).toFixed(2),wk,trn:x.trn+(k=='w'?0:1),today:x.today+1,dc:'',chat:{...x.chat,c:base().chat.c},trips:[{id:o.id,to:o.b,t:o.at,s:k=='w'?'أعيد إلى البلدية':other?x.f.rN:'صاحب المستند',p,k,d:'اليوم'},...x.trips.filter(t=>t.id!=o.id)],mov:[['arrow-down-left','k',`رحلة ${o.id}`,`اليوم ${o.at}`,`+${p.toFixed(2)}`],...x.mov].slice(0,8)}}),
 withdraw:(n,b)=>set(x=>({bal:+(x.bal-n).toFixed(2),amt:'',mov:[['arrow-up-right','',`سحب إلى ${b}`,'اليوم','−'+n.toFixed(2)],...x.mov].slice(0,8),nt:[{d:'اليوم',i:'bank',k:'o',t:'طلب سحب قيد التنفيذ',s:`${n.toFixed(2)} د.ل، ${b}.`,h:'10:20',n:1,to:['e3']},...x.nt]}))};return A};
 const BACK={ph:'wl',otp:'ph',pr:'otp',r1a:'pr',r1b:'r1a',r2a:'r1b',r2b:'r2a',r3a:'r2b',r3b:'r3a',r3c:'r3b',r3d:'r3c',r4a:'r3d',r4b:'r4a',r5a:'r4b',r5b:'r5a',r5c:'r5b',r5d:'r5c',r5e:'r5d',r6a:'r5e',r6b:'r6a',r6c:'r6b',r6d:'r6c',r7a:'r6d',r7b:'r7a',r7c:'r7b',r7d:'r7c',r8a:'r7d',r8b:'r8a',r8c:'r8b',st2:'st1',st4:'st3',les:'st4',st5:'st4',st6:'st4',pm:'h0',of:'h1',rj:'of',dt:'od',n1:'dt',a1:'n1',a2:'a1',a4:'a2',n2:'a4',a3:'n2',ch:'a3',cl:'a3',d1:'a3',d2:'d1',d25:'d2',f1:'a3',f2:'f1',bt:'od',so:'h1',ic:'so',e2:'e1',e3:'e1',e4:'e3',e5:'e1',e6:'e1',id:'ac',pf:'ac',dc:'ac',vh:'ac',sc:'ac',no:'h1',hp:'ac',se:'ac',sx:'ac',er:'h1',gp:'h0'};
 // ── what opens above a screen ──

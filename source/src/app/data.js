@@ -45,6 +45,9 @@ vt:'car',mk:'تويوتا',md:'كورولا',trim:'GLi',yr:'2018',col:'أبيض'
 dBk1:'ok',dBk2:'ok',bNo:'ط / 2204518',bIs:'11/02/2026',bEx:'10/02/2027',dIns:'ok',iNo:'TA-88210',iEx:'10/02/2027',dInsp:'ok',iC:'طريق المطار',cEx:'18/01/2027',dTax:'',v0:'ok',v1:'ok',v2:'ok',v3:'ok',v4:'ok',v5:'ok',dCr:'ok',cNo:'2026/11840',cIs:'03/12/2026',
 pay:'bank',bank:'مصرف الجمهورية',br:'فرع قرجي',iban:'LY59 0210 0100 0000 0123 45678',zones:['المركز','الأندلس','أبو سليم'],out:false,days:['أحد','اثنين','ثلاثاء','أربعاء','خميس'],shifts:['am','no'],e1:true,e2:true,e3:false,e4:true,size:'L',ref:'من صديق يعمل سائقًا',
 p1:true,p2:true,p3:true,p4:true,sig:SIG,who:'owner'};
+/** the trial app: every field, paper, consent and signature is there from the start */
+export const DONE={chk:[0,1,2],rN:'هدى الترهوني',rR:'أخت',rT:'جواز سفر',r4:'2871',rS:SIG};
+export const FULL={...SAMPLE,street:'شارع الشط، عمارة 12',em:'salem@example.com',dRes:'ok',dTax:'ok',waN:SAMPLE.phone,wB:'محفظة المصرف',wP:SAMPLE.phone,acc:'0012345678',resid:'R1234567',...DONE};
 export const START={sex:'ذكر',nat:'ليبية',wa:true,pay:'bank',gear:'أوتوماتيكي',fuel:'بنزين',ac:true,vt:'car',body:'سيدان',e1:true,e2:true,days:['أحد','اثنين','ثلاثاء','أربعاء','خميس'],shifts:['am'],zones:[],lYr:'2 إلى 5',boot:'متوسط',who:'owner'};
 export const VEH={car:['سيارة صغيرة','ظروف وطرود حتى 50 كغ',50],moto:['دراجة نارية','حتى 10 كغ',10],pickup:['بيك أب','حتى 700 كغ',700],van:['فان','حتى 1000 كغ',1000],truck:['شاحنة صغيرة','حتى 3000 كغ',3000]};
 export const COLS=[['#FFFFFF','أبيض','#D3DEEC'],['#C9CDD6','فضي','#AEB4C1'],['#7A7F8A','رمادي','#646974'],['#23262E','أسود','#15171D'],['#C22A2A','أحمر','#9E1F1F'],['#2453B8','أزرق','#1B4197'],['#2E7D4F','أخضر','#22633D'],['#E3CFA6','بيج','#CBB588']];

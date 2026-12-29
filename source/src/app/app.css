@@ -105,3 +105,9 @@ position:relative;width:100%;height:100%;overflow:hidden;background:var(--bg);co
 @container sk (max-width:365px){.sl{font-size:16px}.sl .kn{width:66px}.sl .tx{padding-right:62px;padding-left:28px}.bt.pl.sm{padding:0 8px;font-size:14px;gap:6px}.wkb{gap:4px}.wkb>button>span{font-size:11px!important}.envb{scale:.82}.big{letter-spacing:-2px}.bt{font-size:17px}.hd h1{font-size:23px}}
 @container sk (max-height:700px){.lgs svg{height:74px;width:auto}.qrb svg{width:168px;height:168px}}
 @container sk (max-width:330px){.nav button{font-size:11.5px}}
+/* welcome on a low phone: the name stands on a clear sky */
+@container sk (max-height:700px){.wl .sun{display:none}.wl .wd{height:82px;width:auto;margin-top:-14px}}
+@container sk (max-height:610px){.wl .wd{display:none}}
+/* camera on a low phone: the paper never reaches the words */
+@container sk (max-height:610px){.cam .cv{padding:8px 34px!important}.cam .cp{width:200px}.cam .ct{padding-bottom:10px!important;min-height:0!important}}
+@container sk (max-height:440px){.cam .cp{width:76px}.cam .ct p{display:none}.cam .ct h2{font-size:17px!important}}
