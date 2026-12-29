@@ -2,7 +2,7 @@ import {createContext} from 'preact';
 import {useContext,useState,useEffect,useRef} from 'preact/hooks';
 import {Ic,icS,H} from './ic.jsx';
 import OV0 from '../../maps/ov.json';
-import {mark,shadda,word,shAt,markAt,bars} from '../brand.js';
+import {mark,shadda,word,shAt,markAt} from '../brand.js';
 import {RULES,SAMPLE,digits} from './data.js';
 export {Ic,icS,H};
 export const Ctx=createContext(null);
@@ -73,4 +73,4 @@ export const Plate=({a,b,h=40})=><span class="ltr" style={`display:inline-flex;a
 export const qr=(s,seed=7,c='#101D42')=>{const N=25;let x=seed,b='';const r=()=>(x=(x*1103515245+12345)%2147483648)/2147483648;const eye=(i,j)=>(i<8&&j<8)||(i<8&&j>N-9)||(i>N-9&&j<8);for(let i=0;i<N;i++)for(let j=0;j<N;j++)if(!eye(i,j)&&!(i>8&&i<16&&j>8&&j<16)&&r()>.5)b+=`<rect x="${j}" y="${i}" width="1" height="1" rx=".28"/>`;const e=(x,y)=>`<path fill-rule="evenodd" d="M${x+2} ${y}h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2zM${x+2} ${y+1}a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1z"/><rect x="${x+2}" y="${y+2}" width="3" height="3" rx=".8"/>`;return `<svg viewBox="0 0 ${N} ${N}" width="${s}" height="${s}" fill="${c}" style="display:block">${b}${e(0,0)}${e(N-7,0)}${e(0,N-7)}<g transform="translate(9 9)"><rect width="7" height="7" rx="2" fill="url(#sgd)"/>${markAt(1.05,2,3,'#fff')}</g></svg>`};
 /** the brand at work: three bars that run while something is looked for */
 export const Run=({s=26,c='#fff'})=><H h={mark(s,c,'loop')}/>;
-export {mark,shadda,word,shAt,markAt,bars,SAMPLE};
+export {mark,shadda,word,shAt,markAt,SAMPLE};

@@ -18,5 +18,3 @@ export const shadda=(h,c='g',cls='')=>{const id='sp'+Math.round(h);return `<svg 
 export const shAt=(x,y,h,c='g',o=1,rot=0)=>`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${h/417.9})" opacity="${o}"><path d="${L.sh}" fill="${c=='g'?'url(#ss0)':c}"/></g>`;
 /** app icon: white mark on the gradient */
 export const icon=(s,k=0)=>`<svg viewBox="0 0 120 120" width="${s}" height="${s}" style="display:block"><rect width="120" height="120" rx="${k?0:27}" fill="${k==2?'#fff':'url(#sgd)'}"/>${markAt(k==2?17:19,k==2?33.6:34.6,k==2?52.8:50.8,k==2?'g':'#fff')}</svg>`;
-/** the cut of the mark as a pattern: long bars that run the way it runs */
-export const bars=(w,h,c='#fff',o=.08)=>`<svg class="brs" viewBox="0 0 390 300" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><g fill="${c}" opacity="${o}"><path d="M150 28H470L424 82H122Q130 28 150 28Z"/><path d="M-60 104H300Q322 104 318 134L292 158H-30Q-50 140 -60 104Z"/><path d="M60 180H260L214 226H88Z"/><path d="M-40 246H190L150 292H-10Z"/></g></svg>`;
